@@ -1,0 +1,132 @@
+/* General Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #ffffff;
+    color: #111;
+}
+
+/* Base Layout */
+.faq-section {
+    padding: 100px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Header Styling */
+.faq-header-content {
+    width: 100%;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 40px;
+}
+
+.faq-title {
+    font-size: 56px;
+    line-height: 1.05;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+}
+
+/* FAQ Grid System */
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+/* Card Styling */
+.faq-card {
+    background-color: #f8f9fa; /* Very light gray */
+    border-radius: 0; /* Corner radius removed */
+    padding: 32px;
+    margin: 0; /* Gap is handled by grid parent */
+    break-inside: avoid; /* Prevents card from breaking across columns in masonry */
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.faq-card:hover, .faq-card.active {
+    background-color: #006bb6;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    border: 1px solid #006bb6;
+    transform: translateY(-4px);
+}
+
+.faq-card:hover .faq-question, .faq-card.active .faq-question,
+.faq-card:hover .faq-answer p, .faq-card.active .faq-answer p {
+    color: #ffffff;
+}
+
+.faq-question {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.4;
+    color: #111;
+    transition: color 0.4s ease;
+}
+
+/* Hidden Content Wrapper */
+.faq-answer-wrapper {
+    display: grid;
+    grid-template-rows: 0fr; /* Grid trick for smooth CSS transition to content height */
+    transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-answer {
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease, margin-top 0.4s ease;
+}
+
+/* Magic Hover Reveal Trigger */
+.faq-card:hover .faq-answer-wrapper,
+.faq-card.active .faq-answer-wrapper {
+    grid-template-rows: 1fr;
+}
+
+.faq-card:hover .faq-answer,
+.faq-card.active .faq-answer {
+    opacity: 1;
+    margin-top: 16px;
+}
+
+.faq-answer p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #666;
+    transition: color 0.4s ease;
+}
+
+/* Responsive Behavior */
+@media (max-width: 1024px) {
+    .faq-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 60px 20px;
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-title {
+        font-size: 42px;
+    }
+}
